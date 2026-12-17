@@ -25,10 +25,10 @@ First draft (2026-10-30), written from the course design notes. Not yet reviewed
 :class: tip
 This topic accompanies these recorded lessons:
 
-- Module 8 (second week), Lesson 8: *Exploration versus Exploitation and Adaptive Sampling*
-- Module 8 (second week), Lesson 9: *Convergence in Model-Based Data-Driven Optimization*
-- Module 8 (second week), Lesson 10: *Efficient Global Optimization Algorithm*
-- Module 8 (second week), Lesson 11: *Mixed Integer Surrogate Optimization*
+- Module 8, Lesson 8: *Exploration versus Exploitation and Adaptive Sampling*
+- Module 8, Lesson 9: *Convergence in Model-Based Data-Driven Optimization*
+- Module 8, Lesson 10: *Efficient Global Optimization Algorithm*
+- Module 8, Lesson 11: *Mixed Integer Surrogate Optimization*
 ```
 
 :::{admonition} Learning Objectives
