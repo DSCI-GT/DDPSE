@@ -1,0 +1,737 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Using AI: Levels and Prompting &#8212; Data-Driven Process Systems Engineering</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css?v=982b99e0" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'resources/AI_Use_and_Prompting';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="Resources" href="intro.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Data-Driven Process Systems Engineering</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Introduction
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../1-fundamentals/intro.html">Optimization Fundamentals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../1-fundamentals/Topic1.1-Formulating_Optimization_Problems.html">1.1 Formulating Optimization Problems</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../1-fundamentals/Topic1.2-A_Tour_of_Problem_Classes.html">1.2 A Tour of Problem Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../1-fundamentals/Topic1.3-Optimization_Modeling_with_Pyomo.html">1.3 Optimization Modeling with Pyomo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../1-fundamentals/Topic1.4-Linear_Programming.html">1.4 Linear Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../1-fundamentals/Topic1.5-The_Simplex_Method.html">1.5 The Simplex Method</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../2-nonlinear_mixed_integer/intro.html">Nonlinear and Mixed-Integer Optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../2-nonlinear_mixed_integer/Topic2.1-Nonlinear_Programs_and_Convexity.html">2.1 Nonlinear Programs and Convexity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../2-nonlinear_mixed_integer/Topic2.2-Lagrange_Multipliers_and_KKT_Conditions.html">2.2 Lagrange Multipliers and KKT Conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../2-nonlinear_mixed_integer/Topic2.3-Duality.html">2.3 Duality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../2-nonlinear_mixed_integer/Topic2.4-Mixed-Integer_Formulations.html">2.4 Mixed-Integer Formulations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../2-nonlinear_mixed_integer/Topic2.5-Branch_and_Bound.html">2.5 Branch-and-Bound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../2-nonlinear_mixed_integer/Topic2.6-Non-convex_Problems_and_Bounding.html">2.6 Non-convex Problems and Bounding</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../3-data_driven_optimization/intro.html">Data-Driven Optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../3-data_driven_optimization/Topic3.1-Optimization_without_Equations.html">3.1 Optimization without Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../3-data_driven_optimization/Topic3.2-Direct-Search_Methods.html">3.2 Direct-Search Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../3-data_driven_optimization/Topic3.3-Global_Sampling_and_Evolutionary_Methods.html">3.3 Global Sampling and Evolutionary Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../3-data_driven_optimization/Topic3.4-Constraints_in_Data-Driven_Optimization.html">3.4 Constraints in Data-Driven Optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../3-data_driven_optimization/Topic3.5-Surrogate_Models.html">3.5 Surrogate Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../3-data_driven_optimization/Topic3.6-Surrogate-Based_Optimization.html">3.6 Surrogate-Based Optimization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../4-data_driven_modeling/intro.html">Data-Driven Modeling</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../4-data_driven_modeling/Topic4.1-Working_with_Real_Data.html">4.1 Working with Real Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../4-data_driven_modeling/Topic4.2-Optimization_in_Reduced_Spaces.html">4.2 Optimization in Reduced Spaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../4-data_driven_modeling/Topic4.3-Hybrid_Modeling.html">4.3 Hybrid Modeling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../4-data_driven_modeling/Topic4.4-Physics-Informed_Machine_Learning.html">4.4 Physics-Informed Machine Learning</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../5-uncertainty/intro.html">Optimization under Uncertainty</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../5-uncertainty/Topic5.1-Stochastic_Programming.html">5.1 Stochastic Programming</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../5-uncertainty/Topic5.2-Robust_Optimization.html">5.2 Robust Optimization</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="intro.html">Resources</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Using AI: Levels and Prompting</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/resources/AI_Use_and_Prompting.ipynb" target="_blank"
+   class="btn btn-sm btn-download-notebook-button dropdown-item"
+   title="Download notebook file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-code"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="../_sources/resources/AI_Use_and_Prompting.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Using AI: Levels and Prompting</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-much-to-use-part-by-part">How much to use, part by part</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prompting-for-optimization-work">Prompting for optimization work</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#give-it-your-formulation-not-your-problem">1. Give it your formulation, not your problem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tell-it-what-is-installed-and-show-it-the-real-error">2. Tell it what is installed, and show it the real error</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#describe-data-by-its-schema-not-by-pasting-it">3. Describe data by its schema, not by pasting it</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#check-the-work-yourself-with-the-solver-and-by-hand">4. Check the work yourself, with the solver and by hand</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ask-for-alternatives-without-leading-the-witness">5. Ask for alternatives, without leading the witness</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#know-the-usual-failure-modes">6. Know the usual failure modes</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-tools-to-use-and-what-not-to-paste">Which tools to use, and what not to paste</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-write-down">What to write down</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#for-peer-graders">For peer graders</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <nav class="contents local" id="contents" role="doc-toc">
+<ul class="simple">
+<li><p><a class="reference internal" href="#using-ai-levels-and-prompting" id="id1">Using AI: Levels and Prompting</a></p>
+<ul>
+<li><p><a class="reference internal" href="#how-much-to-use-part-by-part" id="id2">How much to use, part by part</a></p></li>
+<li><p><a class="reference internal" href="#prompting-for-optimization-work" id="id3">Prompting for optimization work</a></p></li>
+<li><p><a class="reference internal" href="#which-tools-to-use-and-what-not-to-paste" id="id4">Which tools to use, and what not to paste</a></p></li>
+<li><p><a class="reference internal" href="#what-to-write-down" id="id5">What to write down</a></p></li>
+<li><p><a class="reference internal" href="#for-peer-graders" id="id6">For peer graders</a></p></li>
+<li><p><a class="reference internal" href="#references" id="id7">References</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section class="tex2jax_ignore mathjax_ignore" id="using-ai-levels-and-prompting">
+<h1><a class="toc-backref" href="#id1" role="doc-backlink">Using AI: Levels and Prompting</a><a class="headerlink" href="#using-ai-levels-and-prompting" title="Link to this heading">#</a></h1>
+<p>Generative AI tools like Copilot, ChatGPT, Claude and Gemini are already good at writing Pyomo code, and the quality of that code will continue to improve. However, these tools are much less reliable at deciding what should be optimized, what the constraints actually are, and whether the number that comes back from the solver makes sense. These three questions are exactly what this course is about, and the skills needed to answer them are also what an employer will pay for once writing the code is essentially free.</p>
+<p>For this reason the course does not ban AI, and we will not pretend that you are not using it. Instead, we ask you to use it <strong>deliberately</strong>, which means a little where the goal is to build a skill that you will need without AI, a lot where the goal is to solve a hard problem well, and always in a way that you can check and explain. This page describes how much AI to use in each part of the course, how to prompt a model for optimization work so that the output helps and does not mislead, and what to write down about how AI was used.</p>
+<div class="important admonition">
+<p class="admonition-title">The rules, in brief</p>
+<ul class="simple">
+<li><p>AI tools are <strong>permitted on all open-resource work</strong>: homework, project milestones, the Write Your Own Problem assignments and peer reviews.</p></li>
+<li><p>They are <strong>prohibited during the two proctored quizzes</strong>, which are closed resource.</p></li>
+<li><p><strong>You are responsible for everything you submit</strong>, including every mistake a model made for you.</p></li>
+<li><p><strong>Say how you used AI</strong> on every assignment where you used it (see <a class="reference internal" href="#ai-disclosure"><span class="std std-ref">What to write down</span></a> below).</p></li>
+<li><p>Work that reads as pasted, generic “AI slop” is graded at a <strong>50% penalty</strong> the first time, whether or not AI wrote it, and at zero after that.</p></li>
+</ul>
+<p>The syllabus (Plagiarism, Cheating, and Generative AI Policy) is the authority; this page explains how to work within it.</p>
+</div>
+<section id="how-much-to-use-part-by-part">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">How much to use, part by part</a><a class="headerlink" href="#how-much-to-use-part-by-part" title="Link to this heading">#</a></h2>
+<p>Every homework has the same three parts, and each part has an expected level of AI use. These levels are guidance, since nobody polices them and there is no way to tell whether you asked a model about a Part A question. However, they are worth following because there is evidence that relying on AI during practice can cost you the skill you are trying to build. In a field experiment with about 1,000 high-school math students, the students given unrestricted GPT-4 access during practice did much better on the practice problems, but once access was removed they did 17% worse than students who never had it, while a tutor-style version with guardrails largely avoided the harm [1]. If you skip building these skills now, your ability to carry the tools from this course over to real problems or to research will suffer. When you do want AI help on a Part A problem, the tutor modes described in <a class="reference internal" href="#ai-privacy"><span class="std std-ref">Which tools to use, and what not to paste</span></a>, which ask questions and give hints instead of answers, are the closest match to the tutor in that study.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Part</p></th>
+<th class="head"><p>Level</p></th>
+<th class="head"><p>Good uses</p></th>
+<th class="head"><p>Not the point</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>A — Skill Checks</strong></p></td>
+<td><p><strong>Minimal.</strong> Write it yourself.</p></td>
+<td><p>Explaining an error message or a Pyomo concept you have already tried to use; asking for a hint rather than an answer, or working through it with a tutor mode.</p></td>
+<td><p>Pasting the question and submitting the answer. These are the skills you will need to use the tools on your own problems later.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>B — Visualization</strong></p></td>
+<td><p><strong>Moderate.</strong> You formulate; AI helps you build.</p></td>
+<td><p>Plotting code, debugging, vectorizing a sweep, making a figure legible.</p></td>
+<td><p>Letting the model decide what to plot or what the plot means. The interpretation is the graded part.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>C — Open Ended</strong></p></td>
+<td><p><strong>Expected.</strong> Use it as a collaborator.</p></td>
+<td><p>Exploring alternative formulations, writing and refactoring the model, sanity checks, drafting and critiquing your argument.</p></td>
+<td><p>Accepting its formulation or conclusion without checking it. You are graded on judgment, and the AI log shows how you exercised it.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Project milestones and the Write Your Own Problem assignments work like Part C, so you should use AI as much as it helps, check everything, and say what you did. A homework may also adjust its own levels, and if it does the homework will say so.</p>
+</section>
+<section id="prompting-for-optimization-work">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Prompting for optimization work</a><a class="headerlink" href="#prompting-for-optimization-work" title="Link to this heading">#</a></h2>
+<p>Most of the bad AI output in this course comes from vague prompts. For example, a model asked to “optimize my reactor” will typically invent a reactor along with the parameters, pick an unintended formulation, and then report an answer with complete confidence. The habits described below are designed to prevent this, and each one is either recommended in the guides written by AI vendors or supported by published studies of these tools (the sources are listed at the end of the page). Most of these studies tested 2023–2024 models, and newer models do better on the benchmarks; however, none of the studies found a reason to skip the checks.</p>
+<section id="give-it-your-formulation-not-your-problem">
+<h3>1. Give it your formulation, not your problem<a class="headerlink" href="#give-it-your-formulation-not-your-problem" title="Link to this heading">#</a></h3>
+<p>The guides from the vendors all start with the same basic recommendation, which is to give the model clear and explicit instructions, the necessary context, and constraints on what should be produced [2–4]. Anthropic’s guide compares this to briefing a brilliant new employee who knows nothing about the project [2]. In the case of optimization, this means writing the model down first (on paper or in markdown) with the sets, the parameters and units, the decision variables with bounds and types, the objective (minimize or maximize), and the constraints. Then you can ask for code that implements <em>that</em> formulation.</p>
+<p>There is also a second reason to do the formulation yourself. Current models formulate short textbook LP word problems well [5]. However, they struggle on realistic problems with many interacting constraints. In published benchmarks, prompting GPT-3.5 or GPT-4 directly gave a correct model for under half of the problems, and for under 10% of the hardest set [6, 7]. The systems that did best first wrote the problem out in a structured form (the parameters, then each constraint and the objective in mathematical notation) before writing any code, and even then most of their remaining failures were modeling errors rather than coding errors [7]. In other words, the formulation is the hard part, and this is why it is what the course grades.</p>
+<p>A weak prompt:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Write Pyomo code to find the cheapest way to run my three compressors.
+</pre></div>
+</div>
+<p>A strong prompt:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Implement exactly this model as a Pyomo ConcreteModel
+(Pyomo 6.11, Python 3.10).
+
+Sets: compressors I = {A, B, C}.
+Parameters: cost c[i] in $/kWh = {A: 0.08, B: 0.09, C: 0.11};
+  capacity u[i] in kW = {A: 400, B: 300, C: 500};
+  required duty D = 900 kW.
+Variables: load x[i] &gt;= 0, continuous, kW.
+Objective: minimize sum_i c[i] * x[i].
+Constraints: sum_i x[i] = D; x[i] &lt;= u[i] for each i.
+
+Solve with pyo.SolverFactory('appsi_highs'). Check the termination
+condition before reading any values, and stop with a clear message
+if it is not optimal. Then print each x[i], the objective, and the
+residual of every constraint. Do not change the formulation; if you
+think it is wrong, say so separately after the code.
+</pre></div>
+</div>
+<p>Notice that the strong prompt names the solver, asks for the checks you would want anyway, and tells the model not to “improve” your model silently. When a model tries to fix something it will sometimes add bounds, relax an integer variable or flip the objective sense, and you will not notice unless you asked it not to.</p>
+</section>
+<section id="tell-it-what-is-installed-and-show-it-the-real-error">
+<h3>2. Tell it what is installed, and show it the real error<a class="headerlink" href="#tell-it-what-is-installed-and-show-it-the-real-error" title="Link to this heading">#</a></h3>
+<p>Models learn libraries from many years of older code, so they tend to reproduce outdated usage. In a study of code completion across eight Python libraries, models continued older code with deprecated functions 70–90% of the time, and a short hint naming the current function fixed many of these cases [8]. For Pyomo, this typically shows up as calls to solvers like <code class="docutils literal notranslate"><span class="pre">glpk</span></code>, <code class="docutils literal notranslate"><span class="pre">gurobi</span></code> or <code class="docutils literal notranslate"><span class="pre">cplex</span></code>, which are not available in the Vocareum image. You should tell the model which solvers you have: <strong><code class="docutils literal notranslate"><span class="pre">appsi_highs</span></code></strong> (LP, MILP), <strong><code class="docutils literal notranslate"><span class="pre">ipopt</span></code></strong> (NLP), <strong><code class="docutils literal notranslate"><span class="pre">cbc</span></code></strong> (MILP), and <strong><code class="docutils literal notranslate"><span class="pre">couenne</span></code></strong> and <strong><code class="docutils literal notranslate"><span class="pre">bonmin</span></code></strong> (MINLP). When the code fails, paste the actual error message and traceback instead of describing it. Feeding execution results back to a model is one of the few reliable ways to get it to fix its own code [9, 10]. If it keeps using an old interface, you can also paste the relevant page of the current <a class="reference external" href="https://pyomo.readthedocs.io">Pyomo documentation</a>.</p>
+</section>
+<section id="describe-data-by-its-schema-not-by-pasting-it">
+<h3>3. Describe data by its schema, not by pasting it<a class="headerlink" href="#describe-data-by-its-schema-not-by-pasting-it" title="Link to this heading">#</a></h3>
+<p>If you are working with a dataset, give the model the column names, units, number of rows and a few example rows. This is enough context to get working code [2–4], and it also keeps long files and anything sensitive out of the conversation (see <a class="reference internal" href="#ai-privacy"><span class="std std-ref">Which tools to use, and what not to paste</span></a>) and keeps you honest about what the data actually contain. You should never let a model fill in a missing parameter with a “typical value” unless you asked for one and can cite where it came from.</p>
+</section>
+<section id="check-the-work-yourself-with-the-solver-and-by-hand">
+<h3>4. Check the work yourself, with the solver and by hand<a class="headerlink" href="#check-the-work-yourself-with-the-solver-and-by-hand" title="Link to this heading">#</a></h3>
+<p>Code that looks right is often wrong. When a standard code-generation benchmark was expanded with 80 times more tests, the new tests caught enough previously undetected errors to cut the measured success rates by up to 29% [11]. Similarly, in a study of 517 programming questions, 52% of ChatGPT’s answers contained incorrect information, and users missed this 39% of the time [12]. Unfortunately, asking the model to check itself does not solve the problem, since without external feedback models do not reliably correct their own reasoning and sometimes make it worse [10]. In this course the external feedback comes from the solver and from your own checks:</p>
+<ul class="simple">
+<li><p><strong>Status first.</strong> Read the termination condition before any value: <code class="docutils literal notranslate"><span class="pre">res.solver.termination_condition</span></code>, or <code class="docutils literal notranslate"><span class="pre">pyo.check_optimal_termination(res)</span></code>, which is <code class="docutils literal notranslate"><span class="pre">True</span></code> only for an optimal result (see the Pyomo recipe [13]). “Infeasible”, “unbounded” or “maxIterations” means the numbers printed after it are meaningless. Code that prints a solution without checking the status is a bug, even if it looks right.</p></li>
+<li><p><strong>A case you can do by hand.</strong> Shrink the problem (two variables, one constraint) until you know the answer, and check that the code gets it.</p></li>
+<li><p><strong>Units and magnitudes.</strong> Is a compressor really using 96,000 kW? Is that profit per day or per year?</p></li>
+<li><p><strong>Feasibility of the answer.</strong> Plug the solution back into every constraint yourself. Read the bounds the model actually set, not the ones you meant.</p></li>
+<li><p><strong>Global or local.</strong> Ipopt is a local solver: it looks for a local optimum, and for a nonconvex problem that need not be the global one [14]. Its “optimal” means locally optimal. Try several starting points or a global solver (<code class="docutils literal notranslate"><span class="pre">couenne</span></code>, <code class="docutils literal notranslate"><span class="pre">bonmin</span></code> for mixed-integer) before calling an answer “the” optimum, and do not believe a model that calls an Ipopt result global.</p></li>
+</ul>
+</section>
+<section id="ask-for-alternatives-without-leading-the-witness">
+<h3>5. Ask for alternatives, without leading the witness<a class="headerlink" href="#ask-for-alternatives-without-leading-the-witness" title="Link to this heading">#</a></h3>
+<p>Models tend to agree with the person asking. Deployed assistants consistently shift their answers toward a view that the user has stated [15], so asking something like “my formulation is right, isn’t it?” is close to useless. Instead, you should ask open questions such as “Give me two other ways to formulate this constraint”, “What could make this model infeasible?”, or “What is the strongest argument against this conclusion?” Then you can decide for yourself, using evidence from your own runs.</p>
+</section>
+<section id="know-the-usual-failure-modes">
+<h3>6. Know the usual failure modes<a class="headerlink" href="#know-the-usual-failure-modes" title="Link to this heading">#</a></h3>
+<p>When AI-written optimization code goes wrong in this course, the cause is usually one of the following:</p>
+<ul class="simple">
+<li><p>the objective sense is flipped (<code class="docutils literal notranslate"><span class="pre">maximize</span></code> where you meant <code class="docutils literal notranslate"><span class="pre">minimize</span></code>);</p></li>
+<li><p>a strict inequality (<code class="docutils literal notranslate"><span class="pre">&lt;</span></code>), which Pyomo rejects, or a constraint written as a Python <code class="docutils literal notranslate"><span class="pre">if</span></code>;</p></li>
+<li><p>integer variables declared continuous, or binaries never linked to the quantities they switch on;</p></li>
+<li><p>a Pyomo expression where a number was needed (assign <code class="docutils literal notranslate"><span class="pre">float(pyo.value(m.obj))</span></code>, not <code class="docutils literal notranslate"><span class="pre">m.obj</span></code>);</p></li>
+<li><p>the termination condition never checked, so an infeasible model “returns” stale values;</p></li>
+<li><p>an outdated solver or function name (section 2);</p></li>
+<li><p>invented parameter values, data or references. In one study, 55% of the references GPT-3.5 produced and 18% of those from GPT-4 did not exist, and many real ones had errors [16]. Look up every reference a model gives you.</p></li>
+</ul>
+</section>
+</section>
+<section id="which-tools-to-use-and-what-not-to-paste">
+<span id="ai-privacy"></span><h2><a class="toc-backref" href="#id4" role="doc-backlink">Which tools to use, and what not to paste</a><a class="headerlink" href="#which-tools-to-use-and-what-not-to-paste" title="Link to this heading">#</a></h2>
+<p>The course does not provide AI tools, and you do not need to pay for one, since the free versions of the major tools are enough for everything in this course. Georgia Tech keeps an AI register that lists the tools OIT has reviewed and whether each one is approved for use with Institute data [17]. As of December 2026 it lists Claude, ChatGPT Edu, Gemini, NotebookLM and Microsoft Copilot Chat as approved, and DeepSeek, Grok and Perplexity as denied. Approval means that the version GT reviewed passed a security review (ChatGPT Edu, for example, is not the free consumer ChatGPT), and it does not mean that GT gives you a license, so check the register and your own account before relying on a particular tool. The GT-licensed Microsoft Copilot, which you sign in to with your GT account, comes with commercial data protection, and GT data is not used to train the model [18].</p>
+<p>For Part C and the project we recommend a general-purpose coding assistant that can read your files and run your code, such as GitHub Copilot, Claude Code, OpenAI Codex or Gemini CLI. These tools suit the write-run-fix loop in section 2, because they run the code and see the real error messages themselves.</p>
+<p>For Part A, the three major chat tools each have a tutor mode that asks guiding questions and gives hints instead of answers: study mode in ChatGPT [19], Learning mode in Claude [20] (introduced for Claude for Education, so availability depends on your plan) and Guided Learning in Gemini [21]. These are in the same spirit as the tutor that avoided the harm in the field experiment [1], but that study used its own tutor and did not test these products.</p>
+<p>What you paste matters more than which tool you use:</p>
+<ul class="simple">
+<li><p><strong>Prefer the approved tools</strong>, and keep to their approved scope. No tool on the register is approved for sensitive data, such as Social Security numbers or health records [17, 22].</p></li>
+<li><p><strong>With any other tool, enter only material that is public or your own work.</strong> That rules out other people’s work (including a classmate’s submission you are peer reviewing, which is theirs to share and yours to read, not a model’s), unpublished data from a groupmate’s or a lab’s research, and anything containing personal information.</p></li>
+<li><p><strong>Do not use tools GT has denied.</strong> DeepSeek, for example, is prohibited for any Institute-related work [22].</p></li>
+<li><p>Do not paste course quiz questions anywhere, during or after a quiz window.</p></li>
+</ul>
+</section>
+<section id="what-to-write-down">
+<span id="ai-disclosure"></span><h2><a class="toc-backref" href="#id5" role="doc-backlink">What to write down</a><a class="headerlink" href="#what-to-write-down" title="Link to this heading">#</a></h2>
+<p>The syllabus asks for an acknowledgment of AI use on each assignment where AI was used, similar to what scientific journals now ask of authors [23]. The acknowledgment should be short and specific.</p>
+<p><strong>Parts A and B, project milestones:</strong> one or two sentences at the end of the notebook or report, e.g. “I used Copilot to debug the meshgrid in B1 and to fix the colorbar label; the formulation and interpretation are mine.” If you used none, say “No AI used.”</p>
+<p><strong>Part C: an AI log.</strong> A short markdown cell (or table) with three to five entries, each saying:</p>
+<ol class="arabic simple">
+<li><p>what you asked for (paraphrase the prompt; no need to paste it);</p></li>
+<li><p>what came back that was wrong, incomplete or not what you intended; and</p></li>
+<li><p>how you caught it and what you changed.</p></li>
+</ol>
+<p>For example:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Asked for</p></th>
+<th class="head"><p>What was wrong</p></th>
+<th class="head"><p>How I caught it / fixed it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pyomo model of my scheduling formulation</p></td>
+<td><p>Declared <code class="docutils literal notranslate"><span class="pre">y</span></code> as continuous in [0, 1]</p></td>
+<td><p>Solution had fractional machines; changed to <code class="docutils literal notranslate"><span class="pre">within=pyo.Binary</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Contour plot of the objective</p></td>
+<td><p>Evaluated the function on a transposed grid</p></td>
+<td><p>The solver’s optimum sat off the valley of the plot; evaluated one grid point by hand, fixed the array order</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>You do not have to write the log or the one-line note by hand. At the end of a session, ask the assistant to summarize what you asked for, what it got wrong and how it was fixed, in the format above; a coding assistant can often add it to the notebook directly. Then read it and correct anything it got wrong, since you are responsible for the log like everything else you submit.</p>
+<p>A log with entries like these is worth more than a log claiming the model was always right, since entries like these show that the output was being checked. If no AI was used in Part C, simply write “No AI used” in place of the log. Peer graders are asked to check that the log exists and is specific, and the grade does not depend on how much AI the log records.</p>
+</section>
+<section id="for-peer-graders">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">For peer graders</a><a class="headerlink" href="#for-peer-graders" title="Link to this heading">#</a></h2>
+<p>When you grade a Part C, the AI log should be treated as evidence of the author’s judgment. Generic writing (“leveraging advanced optimization to balance efficiency and cost”) without any numbers from the student’s own runs is what the slop penalty is for, regardless of whether a person or a model wrote the text. On the other hand, a specific argument that has been checked earns full marks, no matter how much help went into writing it.</p>
+</section>
+<section id="references">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">References</a><a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>H. Bastani, O. Bastani, A. Sungu, H. Ge, Ö. Kabakcı and R. Mariman, “Generative AI without guardrails can harm learning: evidence from high school mathematics”, <em>Proceedings of the National Academy of Sciences</em> 122(26), e2422633122 (2025). <a class="reference external" href="https://doi.org/10.1073/pnas.2422633122">https://doi.org/10.1073/pnas.2422633122</a></p></li>
+<li><p>Anthropic, “Prompting best practices” (sections “Be clear and direct” and “Add context to improve performance”), Claude documentation. <a class="reference external" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices</a></p></li>
+<li><p>OpenAI, “Prompt engineering”, OpenAI API documentation. <a class="reference external" href="https://developers.openai.com/api/docs/guides/prompt-engineering">https://developers.openai.com/api/docs/guides/prompt-engineering</a></p></li>
+<li><p>Google, “Prompt design strategies”, Gemini API documentation. <a class="reference external" href="https://aistudio.google.com/docs/prompting-strategies">https://aistudio.google.com/docs/prompting-strategies</a></p></li>
+<li><p>R. Ramamonjison, T. T. Yu, R. Li, H. Li, G. Carenini, B. Ghaddar, S. He, M. Mostajabdaveh, A. Banitalebi-Dehkordi, Z. Zhou and Y. Zhang, “NL4Opt competition: formulating optimization problems based on their natural language descriptions”, <em>Proceedings of the NeurIPS 2022 Competitions Track</em>, PMLR 220, 189–203 (2023). arXiv:2303.08233</p></li>
+<li><p>Z. Xiao, D. Zhang, Y. Wu, L. Xu, Y. J. Wang, X. Han, X. Fu, T. Zhong, J. Zeng, M. Song and G. Chen, “Chain-of-Experts: when LLMs meet complex operations research problems”, <em>International Conference on Learning Representations (ICLR)</em> (2024). <a class="reference external" href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/d45ee77826332c100a1e15f7765b99ff-Abstract-Conference.html">https://proceedings.iclr.cc/paper_files/paper/2024/hash/d45ee77826332c100a1e15f7765b99ff-Abstract-Conference.html</a></p></li>
+<li><p>A. AhmadiTeshnizi, W. Gao and M. Udell, “OptiMUS: scalable optimization modeling with (MI)LP solvers and large language models”, <em>Proceedings of the 41st International Conference on Machine Learning</em>, PMLR 235, 577–596 (2024). arXiv:2402.10172</p></li>
+<li><p>C. Wang, K. Huang, J. Zhang, Y. Feng, L. Zhang, Y. Liu and X. Peng, “LLMs meet library evolution: evaluating deprecated API usage in LLM-based code completion”, <em>IEEE/ACM International Conference on Software Engineering (ICSE)</em> (2025). arXiv:2406.09834</p></li>
+<li><p>X. Chen, M. Lin, N. Schärli and D. Zhou, “Teaching large language models to self-debug”, <em>International Conference on Learning Representations (ICLR)</em> (2024). arXiv:2304.05128</p></li>
+<li><p>J. Huang, X. Chen, S. Mishra, H. S. Zheng, A. W. Yu, X. Song and D. Zhou, “Large language models cannot self-correct reasoning yet”, <em>International Conference on Learning Representations (ICLR)</em> (2024). arXiv:2310.01798</p></li>
+<li><p>J. Liu, C. S. Xia, Y. Wang and L. Zhang, “Is your code generated by ChatGPT really correct? Rigorous evaluation of large language models for code generation”, <em>Advances in Neural Information Processing Systems (NeurIPS)</em> 36 (2023). arXiv:2305.01210</p></li>
+<li><p>S. Kabir, D. N. Udo-Imeh, B. Kou and T. Zhang, “Is Stack Overflow obsolete? An empirical study of the characteristics of ChatGPT answers to Stack Overflow questions”, <em>Proceedings of the CHI Conference on Human Factors in Computing Systems</em>, 1–17 (2024). <a class="reference external" href="https://doi.org/10.1145/3613904.3642596">https://doi.org/10.1145/3613904.3642596</a></p></li>
+<li><p>Pyomo documentation, “Solver Recipes: Accessing Solver Status”. <a class="reference external" href="https://pyomo.readthedocs.io/en/latest/howto/solver_recipes.html">https://pyomo.readthedocs.io/en/latest/howto/solver_recipes.html</a></p></li>
+<li><p>A. Wächter and L. T. Biegler, “On the implementation of an interior-point filter line-search algorithm for large-scale nonlinear programming”, <em>Mathematical Programming</em> 106, 25–57 (2006). <a class="reference external" href="https://doi.org/10.1007/s10107-004-0559-y">https://doi.org/10.1007/s10107-004-0559-y</a>. See also the Ipopt documentation, <a class="reference external" href="https://coin-or.github.io/Ipopt/">https://coin-or.github.io/Ipopt/</a></p></li>
+<li><p>M. Sharma, M. Tong, T. Korbak, D. Duvenaud et al., “Towards understanding sycophancy in language models”, <em>International Conference on Learning Representations (ICLR)</em> (2024). arXiv:2310.13548</p></li>
+<li><p>W. H. Walters and E. I. Wilder, “Fabrication and errors in the bibliographic citations generated by ChatGPT”, <em>Scientific Reports</em> 13, 14045 (2023). <a class="reference external" href="https://doi.org/10.1038/s41598-023-41032-5">https://doi.org/10.1038/s41598-023-41032-5</a></p></li>
+<li><p>Georgia Tech Office of Information Technology, “Institutional AI Register: Tool Availability by Security Review Status” (viewed December 30, 2026). <a class="reference external" href="https://oit.gatech.edu/ai/tools">https://oit.gatech.edu/ai/tools</a></p></li>
+<li><p>Georgia Tech News Center, “Georgia Tech accelerates access to generative AI tools, issues official guidance on AI use” (March 25, 2024). <a class="reference external" href="https://www.news.gatech.edu/news/2024/03/25/georgia-tech-accelerates-access-generative-ai-tools-issues-official-guidance-ai-use">https://www.news.gatech.edu/news/2024/03/25/georgia-tech-accelerates-access-generative-ai-tools-issues-official-guidance-ai-use</a></p></li>
+<li><p>OpenAI, “Introducing study mode” (July 29, 2025). <a class="reference external" href="https://openai.com/index/chatgpt-study-mode/">https://openai.com/index/chatgpt-study-mode/</a></p></li>
+<li><p>Anthropic, “Introducing Claude for Education” (April 2, 2025), which introduced Learning mode. <a class="reference external" href="https://www.anthropic.com/news/introducing-claude-for-education">https://www.anthropic.com/news/introducing-claude-for-education</a></p></li>
+<li><p>Google, “Guided Learning in Gemini: from answers to understanding” (August 6, 2025). <a class="reference external" href="https://blog.google/outreach-initiatives/education/guided-learning/">https://blog.google/outreach-initiatives/education/guided-learning/</a></p></li>
+<li><p>Georgia Tech Office of Information Technology, “Guidance related to AI”. <a class="reference external" href="https://oit.gatech.edu/ai/guidance">https://oit.gatech.edu/ai/guidance</a></p></li>
+<li><p>“Tools such as ChatGPT threaten transparent science; here are our ground rules for their use”, editorial, <em>Nature</em> 613, 612 (2023). <a class="reference external" href="https://doi.org/10.1038/d41586-023-00191-1">https://doi.org/10.1038/d41586-023-00191-1</a></p></li>
+</ol>
+<div class="note admonition">
+<p class="admonition-title">How this page was written</p>
+<p>This page was drafted with Claude Code from the course’s AI policy and the instructors’ decisions about AI levels, then reviewed by the instructors. The references were found and checked against their DOIs and arXiv records with AI assistance, following the advice in section 6. Its advice is what we would give in office hours. If something here does not match your experience with these tools, tell us on Piazza; this page will change as the tools do.</p>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./resources"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="intro.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Resources</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-much-to-use-part-by-part">How much to use, part by part</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prompting-for-optimization-work">Prompting for optimization work</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#give-it-your-formulation-not-your-problem">1. Give it your formulation, not your problem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tell-it-what-is-installed-and-show-it-the-real-error">2. Tell it what is installed, and show it the real error</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#describe-data-by-its-schema-not-by-pasting-it">3. Describe data by its schema, not by pasting it</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#check-the-work-yourself-with-the-solver-and-by-hand">4. Check the work yourself, with the solver and by hand</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ask-for-alternatives-without-leading-the-witness">5. Ask for alternatives, without leading the witness</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#know-the-usual-failure-modes">6. Know the usual failure modes</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-tools-to-use-and-what-not-to-paste">Which tools to use, and what not to paste</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-write-down">What to write down</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#for-peer-graders">For peer graders</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Fani Boukouvala and A.J. Medford
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  © 2027 Fani Boukouvala and A.J. Medford · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · adapted code © 2022 Data-Driven PSE Lab @ChBE-GT (MIT), see <a href="intro.html#attributions">Attributions</a>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

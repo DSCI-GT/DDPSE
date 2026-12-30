@@ -29,11 +29,9 @@ This topic accompanies these recorded lessons:
 - Module 8, Lesson 2: *Regression vs Interpolation*
 - Module 8, Lesson 3: *Sampling*
 - Module 8, Lesson 4: *Linear Models and Regularization*
-- Module 8, Lesson 5: *Intro to Modern Machine Learning Surrogates*
-- Module 8, Lesson 6: *Optimization Solvers Used for Training ML Models*
-- Module 8 (second week), Lesson 5: *Gaussian Process Models*
-- Module 8 (second week), Lesson 6: *Neural Network Models*
-- Module 8 (second week), Lesson 7: *Support Vector Regression*
+- Module 8, Lesson 5: *Gaussian Process Models*
+- Module 8, Lesson 6: *Neural Network Models*
+- Module 8, Lesson 7: *Support Vector Regression*
 ```
 
 :::{admonition} Learning Objectives

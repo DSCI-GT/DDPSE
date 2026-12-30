@@ -204,6 +204,10 @@
 <li class="toctree-l2"><a class="reference internal" href="../5-uncertainty/Topic5.2-Robust_Optimization.html">5.2 Robust Optimization</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../resources/intro.html">Resources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../resources/AI_Use_and_Prompting.html">Using AI: Levels and Prompting</a></li>
+</ul>
+</details></li>
 </ul>
 
     </div>
@@ -686,7 +690,7 @@ after a split at the inflection x = 0.26: [0, 0.26] 0.1074, [0.26, 1] 0.0101
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>secant: largest overestimate 3.028 at x = 0.60
 one tangent at 0: largest underestimate 4.389; five tangents: 0.564
-Error in callback &lt;function _draw_all_if_interactive at 0x116e0bce0&gt; (for post_execute), with arguments args (),kwargs {}:
+Error in callback &lt;function _draw_all_if_interactive at 0x10d507ec0&gt; (for post_execute), with arguments args (),kwargs {}:
 </pre></div>
 </div>
 <div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
@@ -1145,10 +1149,10 @@ brute force, best configurations:
 local minima of the split: {'A+C': 1, 'B+C': 1, 'A+B': 1}
 root secant bound with y fixed to A+C: 2.2757 vs true 2.3218 (2.0% loose)
  demand (kg/h) | B&amp;B: plan   cost     nodes | brute force
+     120       | C     1.15662    12  | C     1.15662
 </pre></div>
 </div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>     120       | C     1.15662    12  | C     1.15662
-     180       | B     1.68245    11  | B     1.68245
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>     180       | B     1.68245    11  | B     1.68245
      240       | A+C   2.32181    20  | A+C   2.32181
      300       | B+C   2.82777    17  | B+C   2.82777
      360       | A+B   3.37331     9  | A+B   3.37331
@@ -1184,7 +1188,9 @@ root secant bound with y fixed to A+C: 2.2757 vs true 2.3218 (2.0% loose)
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> demand (kg/h) | local-'bound' tree: plan  cost   reported gap | true optimum
-     120       | C     1.15662   0.0e+00     | C     1.15662
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>     120       | C     1.15662   0.0e+00     | C     1.15662
      180       | B     1.68245   0.0e+00     | B     1.68245
      240       | A+C   2.32181   0.0e+00     | A+C   2.32181
      300       | B+C   2.82777   0.0e+00     | B+C   2.82777
