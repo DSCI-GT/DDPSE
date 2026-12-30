@@ -36,3 +36,6 @@ chapters:
     sections:
       - file: 5-uncertainty/Topic5.1-Stochastic_Programming
       - file: 5-uncertainty/Topic5.2-Robust_Optimization
+  - file: resources/intro
+    sections:
+      - file: resources/AI_Use_and_Prompting
